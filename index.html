@@ -2232,13 +2232,13 @@
       </div>
     </div>
     <nav class="side-nav" aria-label="功能模块">
-      <button class="side-item" id="navCheckin" type="button" data-view="checkin">
+      <button class="side-item is-active" id="navCheckin" type="button" data-view="checkin">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 11.5 11.5 14 16 9"/><circle cx="12" cy="12" r="8.5"/>
         </svg>
         每日打卡
       </button>
-      <button class="side-item is-active" id="navLedger" type="button" data-view="ledger">
+      <button class="side-item" id="navLedger" type="button" data-view="ledger">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4.5 8.5h15v10a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-10Z"/>
           <path d="M7.5 8.5V6.8a1.8 1.8 0 0 1 2.2-1.75l8.2 1.65a1.8 1.8 0 0 1 1.4 1.75v.05"/>
@@ -2252,7 +2252,7 @@
   <div class="app-main">
     <div class="shell">
       <header class="topbar">
-        <h1 class="view-title" id="viewTitle">每日记账</h1>
+        <h1 class="view-title" id="viewTitle">每日打卡</h1>
         <div class="top-actions">
       <button class="ghost-btn" id="exportTop" type="button" title="下载 data.json 备份">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2280,7 +2280,7 @@
     </div>
   </div>
 
-  <main id="view-ledger">
+  <main id="view-ledger" hidden>
     <section class="overview" aria-labelledby="monthTitle">
       <div class="overview-main">
         <div class="overview-left">
@@ -2422,7 +2422,7 @@
     </div>
   </main>
 
-  <main id="view-checkin" hidden>
+  <main id="view-checkin">
     <section class="overview" aria-labelledby="checkMonthTitle">
       <div class="overview-main">
         <div class="overview-left">
@@ -2814,7 +2814,7 @@
 
   let checkMonth = todayISO().slice(0, 7);
   let checkDate = todayISO();
-  let currentView = "ledger";
+  let currentView = "checkin";
   let taskSchedule = "daily";
   let taskWeekdays = new Set();
   let taskMonthDays = new Set();
