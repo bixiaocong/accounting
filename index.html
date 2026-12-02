@@ -363,11 +363,30 @@
     color: rgba(248, 244, 235, 0.72);
   }
 
-  .month-switch {
+  .calendar-switch {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    margin-left: 8px;
+    flex: 0 0 auto;
+  }
+
+  .calendar-switch .icon-btn {
+    width: 24px;
+    height: 24px;
+    border-color: var(--line);
+    color: var(--muted);
+    background: #fff;
+  }
+
+  .calendar-switch .icon-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .calendar-switch .icon-btn:hover {
+    border-color: #dacbb9;
+    color: var(--ink);
+    background: #f7f2e9;
   }
 
   .icon-btn {
@@ -822,7 +841,7 @@
 
   .calendar-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 9px;
@@ -2159,7 +2178,6 @@
     .overview-meta { justify-content: flex-start; max-width: none; padding-bottom: 0; }
     .month-row { flex-wrap: wrap; width: 100%; }
     .month-title { font-size: 13px; }
-    .month-switch { margin-left: auto; }
     .total-wrap { margin: 0; }
     .total-number .value { font-size: 30px; }
     .total-number .currency { font-size: 13px; transform: translateY(-4px); }
@@ -2286,14 +2304,6 @@
         <div class="overview-left">
           <div class="month-row">
             <span class="month-title" id="monthTitle">本月支出</span>
-            <div class="month-switch">
-              <button class="icon-btn" id="prevMonth" type="button" aria-label="上个月">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <button class="icon-btn" id="nextMonth" type="button" aria-label="下个月">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
             <button class="back-today" id="backToMonth" type="button" hidden>回到本月</button>
           </div>
 
@@ -2395,7 +2405,14 @@
         <div class="calendar-block">
           <div class="calendar-head">
             <h3>支出日历</h3>
-            <span>点击日期查看当天明细</span>
+            <div class="calendar-switch">
+              <button class="icon-btn" id="prevMonth" type="button" aria-label="上个月">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button class="icon-btn" id="nextMonth" type="button" aria-label="下个月">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
           </div>
           <div class="calendar-grid" id="calendarContent"></div>
         </div>
@@ -2428,14 +2445,6 @@
         <div class="overview-left">
           <div class="month-row">
             <span class="month-title" id="checkMonthTitle">本月打卡</span>
-            <div class="month-switch">
-              <button class="icon-btn" id="checkPrevMonth" type="button" aria-label="上个月">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <button class="icon-btn" id="checkNextMonth" type="button" aria-label="下个月">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
             <button class="back-today" id="checkBackToMonth" type="button" hidden>回到本月</button>
           </div>
 
@@ -2508,7 +2517,14 @@
         <div class="calendar-block">
           <div class="calendar-head">
             <h3>打卡日历</h3>
-            <span>点击日期查看当天任务</span>
+            <div class="calendar-switch">
+              <button class="icon-btn" id="checkPrevMonth" type="button" aria-label="上个月">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button class="icon-btn" id="checkNextMonth" type="button" aria-label="下个月">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
           </div>
           <div class="calendar-grid" id="checkinCalendarContent"></div>
         </div>
