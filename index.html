@@ -2846,6 +2846,12 @@
     return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
   }
 
+  function isoFromTimestamp(timestamp) {
+    const ms = Number(timestamp);
+    if (!Number.isFinite(ms) || ms <= 0) return "";
+    return toISO(new Date(ms));
+  }
+
   function todayISO() { return toISO(new Date()); }
 
   function parseISO(iso) {
@@ -3058,7 +3064,11 @@
   function normaliseData(payload) {
     const records = Array.isArray(payload) ? payload : payload && payload.records;
     const tasks = payload && Array.isArray(payload.tasks) ? payload.tasks.filter(isValidTask).map(function (task) {
+      const startDate = typeof task.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(task.startDate)
+        ? task.startDate
+        : isoFromTimestamp(task.createdAt);
       return Object.assign({}, task, {
+        startDate: startDate,
         skips: Array.isArray(task.skips) ? task.skips.filter(function (date) {
           return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date);
         }) : []
@@ -3649,6 +3659,7 @@
 
   /* ---------- Check-in: schedule helpers ---------- */
   function taskDueOn(task, date) {
+    if (task.startDate && date < task.startDate) return false;
     if ((task.skips || []).indexOf(date) >= 0) return false;
     if (task.schedule === "daily") return true;
     if (task.schedule === "weekly") {
@@ -3681,6 +3692,19 @@
     return data.tasks.filter(function (task) { return taskDueOn(task, date); });
   }
 
+  function nextDueDate(task, from) {
+    if (task.schedule === "once") {
+      return task.date && task.date >= from ? task.date : "";
+    }
+    const cursor = new Date(from + "T00:00:00");
+    for (let index = 0; index < 400; index += 1) {
+      const date = toISO(cursor);
+      if (taskDueOn(task, date)) return date;
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    return "";
+  }
+
   function doneCount(date) {
     return data.checkins.filter(function (item) { return item.date === date; }).length;
   }
@@ -3702,22 +3726,9 @@
     const daysInMonth = new Date(parts[0], parts[1], 0).getDate();
 
     data.tasks.forEach(function (task) {
-      if (task.schedule === "daily") {
-        for (let day = 1; day <= daysInMonth; day += 1) {
-          dates.add(month + "-" + pad(day));
-        }
-      } else if (task.schedule === "weekly") {
-        for (let day = 1; day <= daysInMonth; day += 1) {
-          const date = month + "-" + pad(day);
-          if (taskDueOn(task, date)) dates.add(date);
-        }
-      } else if (task.schedule === "monthly") {
-        for (let day = 1; day <= daysInMonth; day += 1) {
-          const date = month + "-" + pad(day);
-          if (taskDueOn(task, date)) dates.add(date);
-        }
-      } else {
-        if ((task.date || "").slice(0, 7) === month) dates.add(task.date);
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const date = month + "-" + pad(day);
+        if (taskDueOn(task, date)) dates.add(date);
       }
     });
     return dates;
@@ -4097,6 +4108,7 @@
     taskOnceDate = todayISO();
     els.taskDialogName.value = "";
     els.taskOnceDate.value = todayISO();
+    els.taskOnceDate.min = todayISO();
     els.taskDialogSave.disabled = false;
     els.taskDialogSave.textContent = "添加任务";
     renderTaskScheduleChoices();
@@ -4200,6 +4212,11 @@
       els.taskOnceDate.focus();
       return;
     }
+    if (taskSchedule === "once" && onceDate < todayISO()) {
+      showToast("不重复的日期不能早于今天");
+      els.taskOnceDate.focus();
+      return;
+    }
 
     els.taskDialogSave.disabled = true;
     els.taskDialogSave.textContent = "添加中…";
@@ -4223,8 +4240,19 @@
       data.tasks.push(payload.task);
       lastAddedTaskId = payload.task.id;
       closeTaskDialog();
+
+      const today = todayISO();
+      const firstDue = nextDueDate(payload.task, today);
+      if (firstDue) {
+        checkMonth = firstDue.slice(0, 7);
+        checkDate = firstDue;
+      }
+
       renderCheckin();
-      showToast("已添加任务“" + name + "”");
+      showToast(
+        "已添加任务“" + name + "”" +
+        (firstDue && firstDue !== today ? "，安排在 " + dayLabel(firstDue) : "")
+      );
     } catch (error) {
       showToast("添加失败：" + error.message);
     } finally {

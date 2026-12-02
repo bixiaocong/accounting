@@ -190,6 +190,10 @@ def normalise_task(raw: object) -> dict:
     except (TypeError, ValueError):
         created_at = now_ms()
 
+    start_date = str(raw.get("startDate", "")).strip()
+    if not valid_date(start_date):
+        start_date = datetime.fromtimestamp(created_at / 1000).strftime("%Y-%m-%d")
+
     return {
         "id": task_id,
         "name": name,
@@ -198,6 +202,7 @@ def normalise_task(raw: object) -> dict:
         "days": days,
         "date": once_date,
         "skips": skips,
+        "startDate": start_date,
         "createdAt": created_at,
     }
 
