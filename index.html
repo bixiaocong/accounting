@@ -3164,9 +3164,9 @@
       ? "按日期查看这个月的每一笔"
       : "正在查看 " + monthLabel(selectedMonth);
     els.backToMonth.hidden = selectedMonth === todayISO().slice(0, 7);
-    els.nextMonth.disabled = selectedMonth >= todayISO().slice(0, 7);
-    els.nextMonth.style.opacity = els.nextMonth.disabled ? "0.35" : "";
-    els.nextMonth.style.cursor = els.nextMonth.disabled ? "default" : "";
+    els.nextMonth.disabled = false;
+    els.nextMonth.style.opacity = "";
+    els.nextMonth.style.cursor = "";
   }
 
   function recordsForDate(date) {
@@ -3743,9 +3743,9 @@
     els.checkFullDays.textContent = fullDays;
     els.checkStreak.textContent = currentStreak();
     els.checkBackToMonth.hidden = checkMonth === todayISO().slice(0, 7);
-    els.checkNextMonth.disabled = checkMonth >= todayISO().slice(0, 7);
-    els.checkNextMonth.style.opacity = els.checkNextMonth.disabled ? "0.35" : "";
-    els.checkNextMonth.style.cursor = els.checkNextMonth.disabled ? "default" : "";
+    els.checkNextMonth.disabled = false;
+    els.checkNextMonth.style.opacity = "";
+    els.checkNextMonth.style.cursor = "";
   }
 
   function renderCheckinSpotlight() {
@@ -4396,7 +4396,6 @@
     const parts = checkMonth.split("-").map(Number);
     const date = new Date(parts[0], parts[1] - 1 + delta, 1);
     const next = date.getFullYear() + "-" + pad(date.getMonth() + 1);
-    if (next > todayISO().slice(0, 7)) return;
     checkMonth = next;
     selectCheckDateForMonth(next);
     renderCheckin();
@@ -4513,7 +4512,6 @@
     const parts = selectedMonth.split("-").map(Number);
     const date = new Date(parts[0], parts[1] - 1 + delta, 1);
     const next = date.getFullYear() + "-" + pad(date.getMonth() + 1);
-    if (next > todayISO().slice(0, 7)) return;
     selectedMonth = next;
     selectDateForMonth(next);
     render();
